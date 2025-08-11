@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eshifumbi Furniture - Review</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body, html {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f7fa;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 60px;
+      background-color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+    .logo img {
+      height: 40px;
+      filter: brightness(0) invert(1);
+      cursor: pointer;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .menu-btn {
+      font-size: 2.2rem;
+      color: #fcbf49;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 5px 10px;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+    .menu-btn:hover {
+      background-color: #222;
+    }
+    .dropdown {
+      display: none;
+      position: fixed;
+      top: 60px;
+      right: 20px;
+      background-color: #000;
+      border-radius: 5px;
+      min-width: 180px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      z-index: 100;
+    }
+    .dropdown.show {
+      display: block;
+    }
+    .dropdown a {
+      display: block;
+      padding: 12px 20px;
+      color: #fcbf49;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    .dropdown a:hover {
+      background-color: #333;
+    }
+
+    /* Main Content */
+    main {
+      flex-grow: 1;
+      padding: 100px 30px 50px;
+      max-width: 700px;
+      margin: 0 auto 50px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2.5rem;
+      color: #000;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    label {
+      font-weight: 600;
+      color: #000;
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      padding: 10px 15px;
+      border: 1.5px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      resize: vertical;
+      transition: border-color 0.3s ease;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #fcbf49;
+      box-shadow: 0 0 6px #fcbf49aa;
+    }
+
+    textarea {
+      min-height: 120px;
+    }
+
+    button[type="submit"] {
+      background-color: #fcbf49;
+      border: none;
+      padding: 15px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: background-color 0.3s ease;
+      align-self: center;
+      width: 50%;
+    }
+    button[type="submit"]:hover {
+      background-color: #e6ae3d;
+    }
+
+    /* Confirmation message */
+    .confirmation-message {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #d4edda;
+      border: 1px solid #c3e6cb;
+      color: #155724;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* Honeypot field */
+    .hidden-field {
+      position: absolute;
+      left: -9999px;
+      visibility: hidden;
+      height: 0;
+      width: 0;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #000;
+      color: #fcbf49;
+      text-align: center;
+      padding: 20px 15px;
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+    footer a {
+      color: #fcbf49;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      main {
+        padding: 100px 20px 40px;
+        width: 90%;
+      }
+      button[type="submit"] {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <a href="index.html"><img src="image/bed1.jpg" alt="Eshifumbi Furniture Logo" /></a>
+    </div>
+    <nav>
+      <button class="menu-btn" aria-label="Open navigation menu">&#x22EE;</button>
+    </nav>
+    <div class="dropdown" id="dropdown-menu" aria-hidden="true">
+      <a href="index.html">Home</a>
+      <a href="product.html">Products</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html">Contact</a>
+      <a href="review.html">Review</a>
+      <a href="about.html">About</a>
+      <a href="terms.html">Terms</a>
+      <a href="return.html">Return</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </header>
+
+  <main role="main">
+    <h1>Customer Review</h1>
+
+    <form id="review-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <!-- Honeypot field -->
+      <label class="hidden-field" for="bot-field">Don’t fill this out if you're human:</label>
+      <input class="hidden-field" type="text" id="bot-field" name="bot-field" autocomplete="off" tabindex="-1" />
+
+      <label for="name">Your Name *</label>
+      <input type="text" id="name" name="name" required placeholder="Enter your full name" autocomplete="name" />
+
+      <label for="email">Email Address *</label>
+      <input type="email" id="email" name="email" required placeholder="example@mail.com" autocomplete="email" />
+
+      <label for="rating">Rating *</label>
+      <select id="rating" name="rating" required>
+        <option value="" disabled selected>Select rating</option>
+        <option value="5">5 - Excellent</option>
+        <option value="4">4 - Very Good</option>
+        <option value="3">3 - Good</option>
+        <option value="2">2 - Fair</option>
+        <option value="1">1 - Poor</option>
+      </select>
+
+      <label for="comments">Comments *</label>
+      <textarea id="comments" name="comments" required placeholder="Write your review here..."></textarea>
+
+      <button type="submit">Submit Review</button>
+    </form>
+
+    <div class="confirmation-message" id="confirmation-message" role="alert"></div>
+  </main>
+
+  <footer>
+    &copy; 2025 Eshifumbi Furniture. All rights reserved. | 
+    <a href="privacy.html">Privacy Policy</a> | 
+    <a href="terms.html">Terms of Use</a>
+  </footer>
+
+  <script>
+    // Navbar dropdown toggle
+    const menuBtn = document.querySelector('.menu-btn');
+    const dropdown = document.getElementById('dropdown-menu');
+    menuBtn.addEventListener('click', () => {
+      const isShown = dropdown.classList.toggle('show');
+      dropdown.setAttribute('aria-hidden', !isShown);
+    });
+    document.addEventListener('click', (e) => {
+      if (!menuBtn.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.classList.remove('show');
+        dropdown.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    // Form submission with fetch to Formspree with honeypot spam protection and confirmation message
+    const reviewForm = document.getElementById('review-form');
+    const confirmationMessage = document.getElementById('confirmation-message');
+
+    reviewForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Check honeypot
+      if (reviewForm['bot-field'].value.trim() !== '') {
+        // Bot detected - silently fail
+        return;
+      }
+
+      if (!reviewForm.checkValidity()) {
+        reviewForm.reportValidity();
+        return;
+      }
+
+      const submitBtn = reviewForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+
+      const formData = new FormData(reviewForm);
+
+      try {
+        const response = await fetch(reviewForm.action, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          confirmationMessage.textContent = 'Thank you for your review! We appreciate your feedback.';
+          confirmationMessage.style.display = 'block';
+          reviewForm.reset();
+        } else {
+          throw new Error('Network response was not ok.');
+        }
+      } catch (error) {
+        confirmationMessage.textContent = 'Oops! Something went wrong. Please try again later.';
+        confirmationMessage.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+  <!-- Floating WhatsApp Button -->
+<a href="https://wa.me/+254715246220" 
+   target="_blank" 
+   rel="noopener noreferrer" 
+   class="whatsapp-float" 
+   title="Chat with us on WhatsApp">
+   💬
+</a>
+
+<style>
+/* Floating Button Style */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25D366;
+  color: white;
+  font-size: 24px;
+  padding: 14px;
+  border-radius: 50%;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  z-index: 1000;
+  transition: transform 0.2s ease-in-out;
+}
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+</style>
+</body>
+</html>

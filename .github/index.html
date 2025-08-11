@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eshifumbi Furniture - Home</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body, html {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      background-color: #f5f7fa;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 16px;
+      background-color: #000;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 15;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .logo img {
+      height: 35px;
+      cursor: pointer;
+      filter: brightness(0) invert(1);
+    }
+
+    nav {
+      position: relative;
+    }
+    .menu-btn {
+      font-size: 2rem;
+      color: #fcbf49;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 5px 10px;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+    .menu-btn:hover {
+      background-color: #222;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 50px;
+      background-color: #000;
+      border: 1px solid #333;
+      border-radius: 5px;
+      min-width: 180px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      z-index: 100;
+    }
+    .dropdown.show {
+      display: block;
+    }
+    .dropdown a {
+      display: block;
+      padding: 12px 20px;
+      color: #fcbf49;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    .dropdown a:hover {
+      background-color: #333;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('image/sofa1.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 0 20px;
+      margin-top: 50px;
+      text-align: center;
+      color: #fff;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      max-width: 600px;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+      max-width: 600px;
+    }
+    .hero button {
+      background-color: #fcbf49;
+      border: none;
+      padding: 15px 35px;
+      font-size: 1.2rem;
+      color: #000;
+      font-weight: 700;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+    .hero button:hover {
+      background-color: #e6ae3d;
+    }
+
+    /* Contact Form */
+    .contact-section {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .contact-section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .contact-section label {
+      font-weight: bold;
+      display: block;
+      margin: 10px 0 5px;
+    }
+    .contact-section input, 
+    .contact-section textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+    }
+    .contact-section button {
+      background: #fcbf49;
+      color: #000;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+    }
+    .contact-section button:hover {
+      background: #e6ae3d;
+    }
+    .form-message {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #000;
+      color: #fcbf49;
+      text-align: center;
+      padding: 20px 15px;
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+    footer a {
+      color: #fcbf49;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .hero button {
+        font-size: 1rem;
+        padding: 12px 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <a href="index.html"><img src="image/chair1.jpg" alt="Eshifumbi Furniture Logo"></a>
+    </div>
+    <nav>
+      <button class="menu-btn" aria-label="Open navigation menu">&#x22EE;</button>
+      <div class="dropdown" id="dropdown-menu" aria-hidden="true">
+        <a href="index.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+        <a href="review.html">Review</a>
+        <a href="about.html">About</a>
+        <a href="terms.html">Terms</a>
+        <a href="return.html">Return</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Discover Comfort & Style with Eshifumbi Furniture</h1>
+    <p>Your one-stop shop for quality sofas, chairs, beds & more at unbeatable prices.</p>
+    <button onclick="location.href='shop.html'">Shop Now</button>
+  </section>
+
+  <section class="contact-section">
+    <h2>Contact Us</h2>
+    <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
+      <input type="hidden" name="access_key" value="0ccc8796-6746-494f-a349-77264efdc21f">
+      <!-- Honeypot for spam bots -->
+      <input type="text" name="honeypot" style="display:none">
+
+      <label>Name</label>
+      <input type="text" name="name" required>
+
+      <label>Email</label>
+      <input type="email" name="email" required>
+
+      <label>Message</label>
+      <textarea name="message" required></textarea>
+
+      <!-- Redirect after success -->
+      <input type="hidden" name="redirect" value="thankyou.html">
+
+      <button type="submit">Send Message</button>
+      <div class="form-message" id="formMessage"></div>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2025 Eshifumbi Furniture. All rights reserved. | 
+    <a href="privacy.html">Privacy Policy</a> | 
+    <a href="terms.html">Terms of Use</a>
+  </footer>
+
+  <script>
+    const menuBtn = document.querySelector('.menu-btn');
+    const dropdown = document.getElementById('dropdown-menu');
+    menuBtn.addEventListener('click', () => {
+      const isShown = dropdown.classList.toggle('show');
+      dropdown.setAttribute('aria-hidden', !isShown);
+    });
+    document.addEventListener('click', (e) => {
+      if (!menuBtn.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.classList.remove('show');
+        dropdown.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    // Form success/error messages
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const formData = new FormData(form);
+      fetch(form.action, { method: form.method, body: formData })
+        .then(res => res.ok ? res.json() : Promise.reject(res))
+        .then(data => {
+          document.getElementById('formMessage').textContent = "Message sent successfully!";
+          form.reset();
+        })
+        .catch(err => {
+          document.getElementById('formMessage').textContent = "Error sending message. Please try again.";
+        });
+    });
+  </script>
+  <!-- Floating WhatsApp Button -->
+<a href="https://wa.me/+254715246220" 
+   target="_blank" 
+   rel="noopener noreferrer" 
+   class="whatsapp-float" 
+   title="Chat with us on WhatsApp">
+   💬
+</a>
+
+<style>
+/* Floating Button Style */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25D366;
+  color: white;
+  font-size: 24px;
+  padding: 14px;
+  border-radius: 50%;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  z-index: 1000;
+  transition: transform 0.2s ease-in-out;
+}
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+</style>
+</body>
+</html>

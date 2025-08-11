@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Eshifumbi Furniture - Explore our premium furniture collection including sofas, beds, dining tables, and more." />
+  <meta name="keywords" content="Eshifumbi Furniture, sofas, beds, dining tables, TV stands, wall units, Kenya furniture" />
+  <meta name="author" content="Eshifumbi Furniture" />
+
+  <title>Eshifumbi Furniture | Premium Furniture Collection</title>
+
+  <style>
+    /* Reset & Base Styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      background-color: #f5f7fa;
+      line-height: 1.6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background-color: #000;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .logo img {
+      height: 40px;
+      cursor: pointer;
+      filter: brightness(0) invert(1);
+      display:block;
+    }
+
+    /* Navbar */
+    nav { position: relative; }
+    .menu-btn {
+      font-size: 1.6rem;
+      color: #fcbf49;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+    .menu-btn:hover { background-color: #222; }
+
+    /* Dropdown */
+    .dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 50px;
+      background-color: #000;
+      border-radius: 5px;
+      min-width: 180px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      z-index: 100;
+    }
+    .dropdown.show { display: block; }
+    .dropdown a {
+      display: block;
+      padding: 12px 20px;
+      color: #fcbf49;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    .dropdown a:hover { background-color: #333; }
+
+    /* Top spacer so fixed header doesn't cover content */
+    .top-spacer { height: 80px; }
+
+    /* Main Content */
+    main {
+      padding: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2.4rem;
+      color: #000;
+    }
+
+    /* Cart indicator */
+    .cart-indicator {
+      position: relative;
+      display: inline-block;
+      margin-left: 12px;
+    }
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -12px;
+      background: #fcbf49;
+      color: #000;
+      font-weight: 700;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size: 0.75rem;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 30px;
+    }
+    .product-card {
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 8px 18px rgba(0,0,0,0.12); }
+    .product-card img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: contain;
+      background-color: #f5f7fa;
+      display:block;
+    }
+    .product-info {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-info h2 { font-size: 1.2rem; margin-bottom: 8px; color: #000; }
+    .product-info p { color: #666; margin-bottom: 14px; flex-grow: 1; }
+    .product-info .price { font-weight: 800; color: #000; margin-bottom: 10px; }
+    .product-actions {
+      display:flex;
+      gap:10px;
+      margin-top:auto;
+    }
+    .btn {
+      background-color: #fcbf49;
+      border: none;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.25s ease;
+      text-decoration:none;
+      color:#111;
+    }
+    .btn:hover { background-color: #e6ae3d; }
+    .btn.secondary {
+      background: transparent;
+      border: 2px solid #e6e6e6;
+      color: #333;
+      font-weight: 700;
+    }
+
+    /* Order / Contact Form */
+    .order-section {
+      margin-top: 40px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+    }
+    .order-section h2 { margin-bottom: 12px; font-size: 1.3rem; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .form-group { display:flex; flex-direction:column; }
+    .form-group label { font-weight:700; margin-bottom:6px; font-size:0.9rem; }
+    .form-group input, .form-group textarea, .form-group select {
+      padding:10px;
+      border:1px solid #ddd;
+      border-radius:6px;
+      font-size:0.95rem;
+    }
+    .form-group textarea { min-height:110px; resize:vertical; }
+
+    .form-actions { margin-top: 12px; display:flex; gap:12px; align-items:center; }
+
+    .note {
+      font-size:0.9rem;
+      color:#666;
+      margin-top:8px;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #000;
+      color: #fcbf49;
+      text-align: center;
+      padding: 20px 15px;
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+    footer a {
+      color: #fcbf49;
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    /* Responsive tweaks */
+    @media (max-width: 900px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      h1 { font-size: 1.8rem; }
+      .product-card img { max-height: 200px; }
+    }
+    @media (max-width: 480px) {
+      .product-card img { max-height: 150px; }
+    }
+
+    /* small toast for Add to Cart */
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: #111;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      display: none;
+      z-index: 60;
+      font-weight:700;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <a href="index.html"><img src="image/bed1.jpg" alt="Eshifumbi Furniture Logo" /></a>
+    </div>
+
+    <nav>
+      <!-- menu button and simple cart indicator -->
+      <button class="menu-btn" aria-label="Open navigation menu">&#x22EE;</button>
+      <span class="cart-indicator" title="Cart">
+        <a href="cart.html" style="color:#fcbf49;text-decoration:none;font-weight:700;">Cart</a>
+        <span class="cart-count" id="cart-count">0</span>
+      </span>
+
+      <div class="dropdown" id="dropdown-menu" aria-hidden="true">
+        <a href="index.html">Home</a>
+        <a href="product.html" aria-current="page">Products</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+        <a href="review.html">Review</a>
+        <a href="about.html">About</a>
+        <a href="terms.html">Terms</a>
+        <a href="return.html">Return</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="top-spacer" aria-hidden="true"></div>
+
+  <main>
+    <h1>Our Furniture Collections</h1>
+
+    <section class="product-grid" id="product-grid">
+      <!-- Product cards embedded directly in HTML -->
+      <!-- 1. Sofa Sets -->
+      <article class="product-card" data-id="sofa-sets" data-name="Sofa Sets" data-price="30000">
+        <img src="image/sofa1.jpg" alt="Stylish Sofa Sets" loading="lazy" />
+        <div class="product-info">
+          <h2>Sofa Sets</h2>
+          <p>Comfortable and stylish sofa sets to enhance your living room ambiance.</p>
+          <div class="price">KSh 30,000</div>
+          <div class="product-actions">
+            <button class="btn add-cart" data-name="Sofa Sets" data-price="30000">Add to Cart</button>
+            <button class="btn" data-order="Sofa Sets">Order Now</button>
+            <a class="btn secondary" href="product.json">View More</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Beds -->
+      <article class="product-card" data-id="beds" data-name="Beds" data-price="25000">
+        <img src="image/bed1.jpg" alt="Quality Beds" loading="lazy" />
+        <div class="product-info">
+          <h2>Beds</h2>
+          <p>Wide range of beds including single, double, and queen sizes for restful sleep.</p>
+          <div class="price">KSh 25,000</div>
+          <div class="product-actions">
+            <button class="btn add-cart" data-name="Beds" data-price="25000">Add to Cart</button>
+            <button class="btn" data-order="Beds">Order Now</button>
+            <a class="btn secondary" href="shop.html">View More</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Wall Units -->
+      <article class="product-card" data-id="wall-units" data-name="Wall Units" data-price="20000">
+        <img src="image/wall1.jpg" alt="Modern Wall Units" loading="lazy" />
+        <div class="product-info">
+          <h2>Wall Units</h2>
+          <p>Elegant wall units to organize and decorate your home efficiently.</p>
+          <div class="price">KSh 20,000</div>
+          <div class="product-actions">
+            <button class="btn add-cart" data-name="Wall Units" data-price="20000">Add to Cart</button>
+            <button class="btn" data-order="Wall Units">Order Now</button>
+            <a class="btn secondary" href="shop.html">View More</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Baby Cots -->
+      <article class="product-card" data-id="baby-cots" data-name="Baby Cots" data-price="12000">
+        <img src="image/cot1.jpg" alt="Baby Cots" loading="lazy" />
+        <div class="product-info">
+          <h2>Baby Cots</h2>
+          <p>Safe and cozy baby cots designed for your little one’s comfort.</p>
+          <div class="price">KSh 12,000</div>
+          <div class="product-actions">
+            <button class="btn add-cart" data-name="Baby Cots" data-price="12000">Add to Cart</button>
+            <button class="btn" data-order="Baby Cots">Order Now</button>
+            <a class="btn secondary" href="shop.html">View More</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Coffee Tables -->
+      <article class="product-card" data-id="coffee-tables" data-name="Coffee Tables" data-price="6000">
+        <img src="image/coffee1.jpg" alt="Coffee Tables" loading="lazy" />
+        <div class="product-info">
+          <h2>Coffee Tables</h2>
+          <p>Stylish coffee tables perfect for your living room and gatherings.</p>
+          <div class="price">KSh 6,000</div>
+          <div class="product-actions">
+            <button class="btn add-cart" data-name="Coffee Tables" data-price="6000">Add to Cart</button>
+            <button class="btn" data-order="Coffee Tables">Order Now</button>
+            <a class="btn secondary" href="shop.html">View More</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. TV Stands -->
+      <article class="product-card" data-id="tv-stands" data-name="TV Stands" data-price="9000">
+        <img src="image/TV1.jpg" alt="TV Stands" loading="lazy" />
+        <div class="product-info">
+          <h2>TV Stands</h2>
+          <p>Functional and attractive TV stands to complement your entertainment setup.</p>
+          <div class="price">KSh 9,000</div>
+          <div class="product-actions">
+            <button class="btn add-cart" data-name="TV Stands" data-price="9000">Add to Cart</button>
+            <button class="btn" data-order="TV Stands">Order Now</button>
+            <a class="btn secondary" href="shop.html">View More</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. Dining Tables -->
+      <article class="product-card" data-id="dining-tables" data-name="Dining Tables" data-price="18000">
+        <img src="image/table1.jpg" alt="Dining Tables" loading="lazy" />
+        <div class="product-info">
+          <h2>Dining Tables</h2>
+          <p>Durable and elegant dining tables for family meals and social gatherings.</p>
+          <div class="price">KSh 18,000</div>
+          <div class="product-actions">
+            <button class="btn add-cart" data-name="Dining Tables" data-price="18000">Add to Cart</button>
+            <button class="btn" data-order="Dining Tables">Order Now</button>
+            <a class="btn secondary" href="shop.html">View More</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ORDER / CONTACT FORM connected to Web3Forms -->
+    <section class="order-section" aria-labelledby="order-title">
+      <h2 id="order-title">Place an Order or Contact Us</h2>
+      <p class="note">Choose "Order Now" on any product to prefill the product field, or add several items to the cart and visit Cart to checkout. We use a secure form endpoint (Web3Forms) for order submissions.</p>
+
+      <form id="order-form" action="https://api.web3forms.com/submit" method="POST" autocomplete="on" novalidate>
+        <!-- REQUIRED: your web3forms access key -->
+        <input type="hidden" name="access_key" value="0ccc8796-6746-494f-a349-77264efdc21f" />
+
+        <!-- Anti-spam honeypot (hidden) -->
+        <div style="display:none!important;">
+          <label>Leave empty</label>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off">
+        </div>
+
+        <!-- optional redirect after success (set to your thank-you page if any) -->
+        <!-- <input type="hidden" name="redirect" value="https://yourdomain.com/thank-you.html" /> -->
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Full name *</label>
+            <input id="name" name="name" type="text" required placeholder="Jane Doe">
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone number *</label>
+            <input id="phone" name="phone" type="tel" required placeholder="07XXXXXXXX">
+          </div>
+          <div class="form-group">
+            <label for="location">Delivery Location</label>
+            <input id="location" name="city" type="text" placeholder="Town / Estate">
+          </div>
+
+          <div class="form-group">
+            <label for="product">Product *</label>
+            <input id="product" name="product" type="text" required placeholder="Product name (prefilled when you click Order Now)">
+          </div>
+
+          <div class="form-group">
+            <label for="quantity">Quantity</label>
+            <select id="quantity" name="quantity">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label for="message">Additional details / message</label>
+            <textarea id="message" name="message" placeholder="Any details about color, size, delivery notes..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Send Order</button>
+          <button type="button" id="clear-cart" class="btn secondary">Clear Cart</button>
+          <div id="form-status" style="margin-left:12px;color:#333;font-weight:700;"></div>
+        </div>
+
+        <p class="note">We will contact you on the details provided to confirm stock and delivery. By submitting you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Eshifumbi Furniture. All rights reserved.
+    | <a href="privacy.html">Privacy Policy</a>
+    | <a href="terms.html">Terms of Use</a>
+  </footer>
+
+  <div class="toast" id="toast">Added to cart</div>
+
+  <script>
+    // --- Dropdown menu ---
+    const menuBtn = document.querySelector('.menu-btn');
+    const dropdown = document.getElementById('dropdown-menu');
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isShown = dropdown.classList.toggle('show');
+      dropdown.setAttribute('aria-hidden', !isShown);
+    });
+    document.addEventListener('click', (e) => {
+      if (!menuBtn.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.classList.remove('show');
+        dropdown.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    // --- Cart (localStorage) ---
+    const cartKey = 'eshifumbi_cart_v1';
+    const cartCountEl = document.getElementById('cart-count');
+    const toast = document.getElementById('toast');
+
+    function getCart() {
+      try {
+        return JSON.parse(localStorage.getItem(cartKey)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function saveCart(items) {
+      localStorage.setItem(cartKey, JSON.stringify(items));
+      updateCartUI();
+    }
+    function updateCartUI() {
+      const items = getCart();
+      const totalQty = items.reduce((s,i)=>s + (i.qty || 1), 0);
+      cartCountEl.textContent = totalQty;
+    }
+
+    // Add to cart buttons
+    document.querySelectorAll('.add-cart').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.name;
+        const price = Number(btn.dataset.price) || 0;
+        const cart = getCart();
+        const existing = cart.find(i=>i.name===name);
+        if (existing) { existing.qty = (existing.qty || 1) + 1; }
+        else cart.push({ name, price, qty: 1 });
+        saveCart(cart);
+        // show toast
+        toast.textContent = `${name} added to cart`;
+        toast.style.display = 'block';
+        setTimeout(()=> toast.style.display = 'none', 2200);
+      });
+    });
+
+    // Clear cart button
+    document.getElementById('clear-cart').addEventListener('click', () => {
+      if (!confirm('Clear all items in cart?')) return;
+      saveCart([]);
+      alert('Cart cleared');
+    });
+
+    // Prefill product field when clicking "Order Now"
+    document.querySelectorAll('[data-order]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const productName = btn.getAttribute('data-order') || '';
+        const productInput = document.getElementById('product');
+        productInput.focus();
+        productInput.value = productName;
+        // scroll to form
+        document.getElementById('order-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+
+    // Form submission feedback (progress and error handling)
+    const form = document.getElementById('order-form');
+    const status = document.getElementById('form-status');
+
+    // Use the standard HTML form POST to Web3Forms (the form action does the work).
+    // We also enhance with JS to show immediate feedback while the request proceeds.
+    form.addEventListener('submit', (e) => {
+      status.textContent = 'Sending...';
+      // let the browser handle the POST; Web3Forms will respond.
+      // we keep this handler to show 'Sending' state and to protect against double-submits.
+      form.querySelector('button[type="submit"]').disabled = true;
+      setTimeout(()=> {
+        // Re-enable after 12s in case no redirect
+        form.querySelector('button[type="submit"]').disabled = false;
+        status.textContent = '';
+      }, 12000);
+    });
+
+    // initial UI state
+    updateCartUI();
+
+    // Accessibility: allow keyboard to close dropdown with Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        dropdown.classList.remove('show');
+        dropdown.setAttribute('aria-hidden', 'true');
+      }
+    });
+  </script>
+  <!-- Floating WhatsApp Button -->
+<a href="https://wa.me/" 
+   target="_blank" 
+   rel="noopener noreferrer" 
+   class="whatsapp-float" 
+   title="Chat with us on WhatsApp">
+   💬
+</a>
+
+<style>
+/* Floating Button Style */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25D366;
+  color: white;
+  font-size: 24px;
+  padding: 14px;
+  border-radius: 50%;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  z-index: 1000;
+  transition: transform 0.2s ease-in-out;
+}
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+</style>
+</body>
+</html>
